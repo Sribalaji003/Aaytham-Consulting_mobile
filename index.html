@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYC Connect — Mobile Design Specification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+/* Accessibility: focus-visible ring */
+:focus-visible{outline:2.5px solid var(--g500);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;top:-40px;left:8px;background:var(--n900);color:white;padding:8px 16px;border-radius:var(--r2);font-size:13px;font-weight:700;z-index:99999;transition:top 0.2s}
+.skip-link:focus{top:8px}
+button:focus-visible,a:focus-visible,.ptab:focus-visible{outline:2.5px solid var(--g400);outline-offset:3px}
+
+/* Screen-design mode: non-scrollable phones with fixed bottom nav */
+.screen-design-phone .screen-inner{overflow:hidden !important}
+.screen-design-phone .phone-screen{position:relative;overflow:hidden}
+.screen-design-phone .mob-bottom-nav{position:absolute !important;bottom:0 !important;left:0 !important;right:0 !important;z-index:100}
+:root{
+  --n900:#0A1D3D;--n800:#122B56;--n700:#1A3A6E;
+  --g500:#C8941A;--g400:#DBA82A;--g300:#F0C850;--g100:#FDF4DF;
+  --t600:#076363;--t500:#0B8686;--t400:#10AAAA;--t100:#E3F6F6;
+  --p600:#4F2A8E;--p500:#6B38B8;--p100:#F0EBF9;
+  --cream:#F4F1EB;--white:#FFFFFF;--surface:#FAFAF8;
+  --ink:#0F1C2D;--ink2:#2B3A52;--ink3:#526070;--ink4:#8A9AB0;--ink5:#C0CDD9;
+  --line:#E4DED5;--line2:#EDE8E2;
+  --sp:#2563EB;--sp-bg:#EFF6FF;
+  --sd:#DC2626;--sd-bg:#FEF2F2;
+  --si:#D97706;--si-bg:#FFFBEB;
+  --sq:#059669;--sq-bg:#ECFDF5;
+  --sr:#7C3AED;--sr-bg:#F5F3FF;
+  --sh1:0 1px 3px rgba(10,29,61,.05);
+  --sh2:0 2px 8px rgba(10,29,61,.08);
+  --sh3:0 4px 20px rgba(10,29,61,.11);
+  --r1:4px;--r2:8px;--r3:12px;--r4:16px;--r5:24px;--rf:9999px;
+  --tr:0.18s ease;--tr2:0.28s ease;
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink2);-webkit-font-smoothing:antialiased}
+
+/* META + NAV */
+.meta-bar{background:var(--n900);color:rgba(255,255,255,.5);padding:11px 28px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.meta-bar b{color:var(--g400)}
+.meta-bar em{color:rgba(255,255,255,.25);font-style:normal;margin:0 10px}
+.page-nav{background:var(--white);border-bottom:2px solid var(--line2);padding:0 28px;display:flex;align-items:center;gap:4px;position:sticky;top:0;z-index:9999;box-shadow:var(--sh1)}
+.ptab{padding:16px 20px;font-size:12px;font-weight:700;color:var(--ink4);background:none;border:none;border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:var(--tr);min-height:44px}
+.ptab .pnum{width:21px;height:21px;border-radius:50%;background:var(--cream);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.ptab.active,.ptab:hover{color:var(--n900)}
+.ptab.active{border-bottom-color:var(--g500)}
+.ptab.active .pnum{background:var(--n900);color:var(--g400)}
+.psec{display:none}.psec.active{display:block}
+
+/* DESIGN SYSTEM PANEL */
+.ds-panel{background:linear-gradient(155deg,var(--n900) 0%,#0E2347 55%,#123260 100%);padding:52px 48px 44px;position:relative;overflow:hidden}
+.ds-panel::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:var(--g500);opacity:.07}
+.ds-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:44px;position:relative;z-index:1;gap:24px}
+.ayc-logo{display:flex;align-items:center;gap:12px}
+.logo-mark svg{width:40px;height:40px}
+.logo-words{display:flex;flex-direction:column;gap:2px}
+.logo-ayc{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:white;letter-spacing:.06em;line-height:1}
+.logo-connect{font-size:8px;font-weight:500;letter-spacing:.32em;color:var(--g400);text-transform:uppercase}
+.ds-right{text-align:right}
+.ds-kicker{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:5px}
+.ds-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:white;line-height:1.1;margin-bottom:6px}
+.ds-by{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.05em}
+.ds-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;position:relative;z-index:1}
+.ds-block{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r4);padding:18px}
+.ds-lbl{font-size:8.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--g400);margin-bottom:14px}
+.cp-row{display:flex;gap:5px;margin-bottom:6px}
+.chip{flex:1;border-radius:var(--r2);padding:5px 5px;display:flex;flex-direction:column;justify-content:flex-end;min-height:44px}
+.chip-n{font-size:7.5px;font-weight:700;letter-spacing:.03em;opacity:.85;line-height:1.3}
+.s-row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.s-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.s-nm{font-size:9.5px;color:rgba(255,255,255,.6);flex:1}
+.s-badge{font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:var(--rf)}
+.t-name{font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px}
+.t-disp{font-family:'Cormorant Garamond',serif;color:white;line-height:1.1}
+.t-body{color:rgba(255,255,255,.7);line-height:1.5}
+.t-abc{font-size:9px;color:rgba(255,255,255,.25);letter-spacing:.04em;margin-top:3px}
+.icon-gs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.icon-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r3);padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.icon-chip svg{width:18px;height:18px;color:rgba(255,255,255,.7)}
+.icon-chip span{font-size:7px;color:rgba(255,255,255,.3);text-align:center}
+
+/* PHONE FRAME WRAPPER */
+.phones-row{display:flex;gap:36px;justify-content:center;align-items:flex-start;padding:48px 36px;background:var(--cream);flex-wrap:wrap}
+.phone-unit{display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);text-align:center}
+.phone-frame{width:320px;background:#1A1A1E;border-radius:44px;padding:12px;box-shadow:0 0 0 1px #2A2A2E,0 24px 60px rgba(10,29,61,.28),inset 0 0 0 2px #0A0A0C;position:relative}
+.phone-notch{width:100px;height:30px;background:#1A1A1E;border-radius:0 0 20px 20px;margin:0 auto 0;position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;justify-content:center;gap:6px}
+.notch-cam{width:10px;height:10px;border-radius:50%;background:#0A0A0C;border:2px solid #2A2A2E}
+.notch-pill{width:28px;height:6px;border-radius:var(--rf);background:#0A0A0C}
+.phone-screen{background:var(--white);border-radius:32px;overflow:hidden;height:624px;position:relative}
+.screen-inner{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen-inner::-webkit-scrollbar{display:none}
+
+/* MOBILE STATUS BAR */
+.mobile-statusbar{height:44px;background:var(--n900);display:flex;align-items:flex-end;padding:0 20px 10px;justify-content:space-between}
+.sb-time{font-size:12px;font-weight:700;color:white;letter-spacing:.02em}
+.sb-icons{display:flex;align-items:center;gap:5px}
+.sb-icons svg{width:13px;height:13px;color:white}
+
+/* MOBILE TOP HEADER */
+.mob-header{padding:12px 16px 10px;background:var(--n900);display:flex;align-items:center;justify-content:space-between}
+.mob-logo{display:flex;align-items:center;gap:8px}
+.mob-logo-mark svg{width:22px;height:22px}
+.mob-logo-t{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:white;letter-spacing:.05em}
+.mob-logo-s{font-size:6px;font-weight:500;letter-spacing:.28em;color:var(--g400);text-transform:uppercase;display:block}
+.mob-hd-icons{display:flex;gap:8px}
+.mob-icon-btn{width:30px;height:30px;border-radius:var(--r2);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;position:relative}
+.mob-icon-btn svg{width:14px;height:14px;color:white}
+.mob-notif-dot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--g500);border:1.5px solid var(--n900)}
+
+/* MOBILE BOTTOM NAV */
+.mob-bottom-nav{position:absolute;bottom:0;left:0;right:0;height:68px;background:var(--white);border-top:1px solid var(--line2);display:flex;align-items:stretch;padding-bottom:8px;z-index:100}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative;transition:var(--tr);min-height:44px}
+.bn-ico{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.bn-ico svg{width:21px;height:21px;color:var(--ink4);transition:var(--tr)}
+.bn-lbl{font-size:9px;font-weight:600;color:var(--ink4);transition:var(--tr);letter-spacing:.02em}
+.bn-item.active .bn-ico svg{color:var(--n900)}
+.bn-item.active .bn-lbl{color:var(--n900);font-weight:800}
+.bn-badge{position:absolute;top:4px;right:calc(50% - 18px);background:var(--g500);color:var(--n900);font-size:8px;font-weight:800;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid white}
+
+/* MOBILE FAB */
+.mob-fab{position:absolute;bottom:72px;right:14px;width:48px;height:48px;border-radius:50%;background:var(--g500);border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(200,148,26,.4);z-index:99;cursor:pointer}
+.mob-fab svg{width:22px;height:22px;color:var(--n900)}
+
+/* MOBILE CONTENT AREA */
+.mob-content{padding:14px 14px 80px}
+
+/* MOBILE SCREENS */
+.mob-screen{display:none}
+.mob-screen.active{display:block}
+
+/* MOBILE DASHBOARD */
+.mob-greet{margin-bottom:14px}
+.mob-greet-time{font-size:9.5px;font-weight:600;color:var(--ink4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.mob-greet-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--ink);line-height:1.15}
+.mob-greet-sub{font-size:11px;color:var(--ink4)}
+.mob-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.mob-stat{background:var(--white);border:1px solid var(--line2);border-radius:var(--r3);padding:13px;transition:var(--tr2)}
+.mob-stat:hover{box-shadow:var(--sh2)}
+.ms-ico{width:28px;height:28px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ms-ico svg{width:13px;height:13px}
+.ms-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--ink);line-height:1;margin-bottom:2px}
+.ms-lbl{font-size:9.5px;font-weight:500;color:var(--ink4)}
+.mob-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mob-sh-t{font-size:12px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:5px}
+.mob-sh-t svg{width:12px;height:12px;color:var(--ink4)}
+.mob-sh-lnk{font-size:10.5px;font-weight:700;color:var(--n700);display:flex;align-items:center;gap:2px}
+.mob-sh-lnk svg{width:10px;height:10px}
+.mob-req-list{background:var(--white);border:1px solid var(--line2);border-radius:var(--r3);overflow:hidden;margin-bottom:14px}
+.mob-req-row{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line2);cursor:pointer;transition:var(--tr)}
+.mob-req-row:last-child{border-bottom:none}
+.mob-req-row:hover{background:var(--cream)}
+.mrr-ic{width:32px;height:32px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mrr-ic svg{width:14px;height:14px}
+.mrr-inf{flex:1;overflow:hidden}
+.mrr-t{font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
+.mrr-s{font-size:9.5px;color:var(--ink4)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2.5px 7px;border-radius:var(--rf);font-size:9px;font-weight:800;white-space:nowrap}
+.badge::before{content:'';width:4.5px;height:4.5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.badge-p{background:var(--sp-bg);color:var(--sp)}
+.badge-d{background:var(--sd-bg);color:var(--sd)}
+.badge-i{background:var(--si-bg);color:var(--si)}
+.badge-q{background:var(--sq-bg);color:var(--sq)}
+.badge-r{background:var(--sr-bg);color:var(--sr)}
+.mob-qa-card{background:var(--white);border:1px solid var(--line2);border-radius:var(--r3);overflow:hidden;margin-bottom:14px}
+.mob-qa-row{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line2);cursor:pointer;transition:var(--tr2)}
+.mob-qa-row:last-child{border-bottom:none}
+.mob-qa-row:hover{background:var(--n900)}
+.mob-qa-row:hover .mqa-lbl{color:white}
+.mob-qa-row:hover .mqa-sub{color:rgba(255,255,255,.5)}
+.mob-qa-row:hover .mqa-ic{background:rgba(255,255,255,.1);color:white}
+.mob-qa-row:hover .mqa-arr{color:rgba(255,255,255,.4)}
+.mqa-ic{width:32px;height:32px;border-radius:var(--r2);background:rgba(10,29,61,.07);display:flex;align-items:center;justify-content:center;color:var(--n900);flex-shrink:0;transition:var(--tr)}
+.mqa-ic svg{width:15px;height:15px}
+.mqa-tx{flex:1}
+.mqa-lbl{font-size:12px;font-weight:700;color:var(--ink);transition:var(--tr)}
+.mqa-sub{font-size:9.5px;color:var(--ink4);transition:var(--tr)}
+.mqa-arr{color:var(--ink5);transition:var(--tr)}
+.mqa-arr svg{width:12px;height:12px}
+
+/* MOBILE SERVICES */
+.mob-svc-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.mob-svc-card{border-radius:var(--r4);padding:18px;cursor:pointer;transition:var(--tr2);position:relative;overflow:hidden}
+.mob-svc-card:hover{transform:translateY(-2px);box-shadow:var(--sh3)}
+.mob-svc-card::after{content:'';position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06)}
+.sc-biz{background:linear-gradient(140deg,#0A1D3D,#1A3562)}
+.sc-ai{background:linear-gradient(140deg,#076363,#0B8686)}
+.sc-hr{background:linear-gradient(140deg,#7A4A00,#C08015)}
+.sc-mkt{background:linear-gradient(140deg,#4A208A,#6B38B8)}
+.msc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.msc-ico{width:40px;height:40px;border-radius:var(--r2);background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center}
+.msc-ico svg{width:20px;height:20px;color:white}
+.msc-act{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:var(--rf);color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:700;padding:6px 11px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:var(--tr)}
+.msc-act svg{width:10px;height:10px}
+.msc-act:hover{background:rgba(255,255,255,.22)}
+.msc-cat{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px}
+.msc-t{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:white;margin-bottom:5px;line-height:1.15}
+.msc-desc{font-size:10.5px;color:rgba(255,255,255,.62);line-height:1.6;margin-bottom:10px}
+.msc-tags{display:flex;flex-wrap:wrap;gap:4px}
+.msc-tag{font-size:8.5px;font-weight:500;background:rgba(255,255,255,.1);color:rgba(255,255,255,.78);padding:3px 7px;border-radius:var(--rf)}
+
+/* MOBILE TRACKER */
+.mob-fil-row{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+.mob-fil-row::-webkit-scrollbar{display:none}
+.mob-fil{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:var(--rf);font-size:10.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--white);color:var(--ink4);white-space:nowrap;transition:var(--tr);flex-shrink:0}
+.mob-fil.active{background:var(--n900);border-color:var(--n900);color:white}
+.mob-fil-cnt{font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:8px;background:rgba(255,255,255,.2)}
+.mob-fil:not(.active) .mob-fil-cnt{background:var(--cream);color:var(--ink4)}
+.mob-trk-card{background:var(--white);border:1px solid var(--line2);border-radius:var(--r3);padding:13px;margin-bottom:8px;cursor:pointer;transition:var(--tr2)}
+.mob-trk-card:hover{box-shadow:var(--sh2)}
+.mob-trk-card.expanded{border-color:var(--n900)}
+.mtc-top{display:flex;align-items:flex-start;gap:9px}
+.mtc-ic{width:34px;height:34px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mtc-ic svg{width:15px;height:15px}
+.mtc-inf{flex:1;overflow:hidden}
+.mtc-id{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:2px}
+.mtc-t{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtc-m{font-size:9.5px;color:var(--ink4)}
+.mtc-tl{margin-top:11px;padding-top:11px;border-top:1px solid var(--line2)}
+.tl-lbl{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px}
+.tl-track{display:flex;align-items:flex-start}
+.tl-step{display:flex;flex-direction:column;align-items:center;flex:1}
+.tl-step:last-child{flex:0}
+.tl-dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--line);background:var(--white);position:relative;z-index:1;flex-shrink:0;transition:var(--tr2)}
+.tl-dot.done{background:var(--n900);border-color:var(--n900)}
+.tl-dot.cur{background:var(--g500);border-color:var(--g500);box-shadow:0 0 0 2.5px rgba(200,148,26,.22)}
+.tl-con{flex:1;height:2px;background:var(--line);margin-top:4.5px;align-self:flex-start;transition:var(--tr2)}
+.tl-con.done{background:var(--n900)}
+.tl-lbl2{font-size:7px;font-weight:600;color:var(--ink4);margin-top:4px;text-align:center;max-width:42px;line-height:1.3}
+.tl-lbl2.act{color:var(--n900);font-weight:800}
+
+/* MOBILE MESSAGES */
+.mob-chat-header{background:var(--white);padding:12px 14px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+.mob-back-btn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--n900);flex-shrink:0}
+.mob-back-btn svg{width:18px;height:18px}
+.mob-chat-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.mob-chat-meta{flex:1}
+.mob-chat-cn{font-size:13px;font-weight:700;color:var(--ink)}
+.mob-chat-on{font-size:10px;color:var(--ink4);display:flex;align-items:center;gap:4px}
+.on-dot{width:6px;height:6px;border-radius:50%;background:#10B981}
+.mob-chat-more{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--ink4)}
+.mob-chat-more svg{width:16px;height:16px}
+.mob-msgs{padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px}
+.mbubble{max-width:78%;display:flex;flex-direction:column;gap:2px}
+.mbubble.sent{align-self:flex-end;align-items:flex-end}
+.mbubble.recv{align-self:flex-start;align-items:flex-start}
+.bbl{padding:9px 12px;border-radius:13px;font-size:12px;line-height:1.5}
+.mbubble.sent .bbl{background:var(--n900);color:white;border-bottom-right-radius:3px}
+.mbubble.recv .bbl{background:var(--cream);color:var(--ink2);border-bottom-left-radius:3px}
+.bbl-tm{font-size:9px;color:var(--ink4);padding:0 2px}
+.date-div{align-self:center;background:var(--cream);border:1px solid var(--line2);border-radius:var(--rf);font-size:8.5px;font-weight:700;color:var(--ink4);padding:2px 9px}
+.mob-compose{padding:10px 12px;border-top:1px solid var(--line2);display:flex;gap:6px;align-items:flex-end;background:var(--white)}
+.mob-atch{width:30px;height:30px;border-radius:var(--r2);border:1.5px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink4);flex-shrink:0;margin-bottom:1px;transition:var(--tr)}
+.mob-atch svg{width:13px;height:13px}
+.mob-compose-box{flex:1;background:var(--cream);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--ink);outline:none;min-height:38px;resize:none;line-height:1.5}
+.mob-send{width:36px;height:36px;border-radius:50%;background:var(--n900);border:none;color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:var(--tr)}
+.mob-send svg{width:14px;height:14px}
+.mob-thread-list{display:flex;flex-direction:column}
+.mob-thread{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2);cursor:pointer;transition:var(--tr);background:var(--white)}
+.mob-thread:hover{background:var(--cream)}
+.mob-thread.active{background:rgba(10,29,61,.04)}
+.mt-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.mt-inf{flex:1;overflow:hidden}
+.mt-n{font-size:12.5px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;margin-bottom:2px}
+.mt-time{font-size:9.5px;font-weight:500;color:var(--ink4)}
+.mt-p{font-size:11px;color:var(--ink4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-u{width:17px;height:17px;border-radius:50%;background:var(--g500);color:var(--n900);font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.mob-msg-tab{background:var(--white);border-bottom:1px solid var(--line2);padding:0 14px;display:flex;gap:0}
+.msg-stab{padding:10px 14px;font-size:11px;font-weight:700;color:var(--ink4);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:var(--tr)}
+.msg-stab.active{color:var(--n900);border-bottom-color:var(--g500)}
+
+/* ANNOTATIONS */
+.ann-wrap-mob{position:relative;display:inline-block}
+.ann-circ{width:19px;height:19px;border-radius:50%;background:#E53535;color:white;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 7px rgba(229,53,53,.45),0 0 0 2.5px rgba(229,53,53,.15);cursor:pointer;transition:var(--tr);position:absolute;z-index:50}
+.ann-circ:hover{transform:scale(1.25)}
+.ann-panel{background:var(--white);border:1px solid var(--line2);border-radius:var(--r5);padding:24px;margin:16px 18px 24px}
+.ann-pt{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.ann-ps{font-size:11px;color:var(--ink4);margin-bottom:16px}
+.ann-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ann-item{display:flex;gap:9px;padding:12px;background:var(--cream);border-radius:var(--r3);align-items:flex-start}
+.ann-num{width:19px;height:19px;border-radius:50%;background:#E53535;color:white;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ann-c{flex:1}
+.ann-h{font-size:10.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.ann-d{font-size:9.5px;color:var(--ink4);line-height:1.5}
+
+/* MOCKUP PAGE */
+.mock-pg{background:linear-gradient(140deg,var(--cream) 0%,#E8E4DC 100%);padding:52px 48px}
+.mock-hd{text-align:center;margin-bottom:44px}
+.mock-lbl{font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px}
+.mock-t{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.mock-s{font-size:12px;color:var(--ink4)}
+.mock-phones{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.mock-phone-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mock-phone-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4)}
+
+/* UTIL */
+.bg-nb{background:rgba(10,29,61,.08);color:var(--n900)}
+.bg-tb{background:var(--t100);color:var(--t600)}
+.bg-gb{background:var(--g100);color:#7A5000}
+.bg-pb{background:var(--p100);color:var(--p600)}
+.text-up{color:#059669}
+.chip-xs{display:inline-flex;align-items:center;padding:2px 6px;border-radius:var(--rf);font-size:8.5px;font-weight:700;margin-top:3px}
+.mob-req-form{padding:14px}
+.form-prog-mob{display:flex;align-items:center;margin-bottom:18px}
+.fp-step{display:flex;align-items:center;flex:1}
+.fp-step:last-child{flex:0}
+.fp-circ{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--ink4);flex-shrink:0;position:relative;z-index:1;transition:var(--tr2)}
+.fp-circ.done{background:var(--n900);border-color:var(--n900);color:white}
+.fp-circ.active{background:var(--g500);border-color:var(--g500);color:var(--n900)}
+.fp-line{flex:1;height:2px;background:var(--line)}
+.fp-line.done{background:var(--n900)}
+.mob-form-card{background:var(--white);border:1px solid var(--line2);border-radius:var(--r4);padding:16px;margin-bottom:10px}
+.mfc-t{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.mfc-s{font-size:11px;color:var(--ink4);margin-bottom:16px}
+.mob-svc-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.mob-svc-opt{border:2px solid var(--line);border-radius:var(--r3);padding:11px;cursor:pointer;transition:var(--tr2);display:flex;align-items:center;gap:9px}
+.mob-svc-opt.sel{border-color:var(--n900);background:rgba(10,29,61,.04)}
+.so-ic{width:32px;height:32px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.so-ic svg{width:15px;height:15px}
+.so-tx{flex:1}
+.so-n{font-size:11.5px;font-weight:700;color:var(--ink)}
+.so-s{font-size:9.5px;color:var(--ink4)}
+.so-r{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr)}
+.mob-svc-opt.sel .so-r{background:var(--n900);border-color:var(--n900);color:white}
+.so-r svg{width:8px;height:8px}
+.mob-fi-grp{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.mob-fi-lbl{font-size:10.5px;font-weight:700;color:var(--ink2)}
+.mob-fi{padding:9px 11px;background:var(--cream);border:1.5px solid var(--line);border-radius:var(--r3);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--ink);outline:none;width:100%;transition:var(--tr)}
+.mob-fi:focus{border-color:var(--n900);background:var(--white)}
+.mob-fi::placeholder{color:var(--ink5)}
+.mob-form-acts{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.mob-btn-next{display:inline-flex;align-items:center;gap:6px;background:var(--n900);border:none;color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;padding:10px 18px;border-radius:var(--rf);cursor:pointer;transition:var(--tr);width:100%;justify-content:center;margin-top:10px}
+.mob-btn-next svg{width:12px;height:12px}
+</style>
+</head>
+<body>
+<a href="#mob-main-content" class="skip-link">Skip to main content</a>
+<div class="meta-bar" role="banner" aria-label="Document metadata"><span>AYC Connect &nbsp;<em aria-hidden="true">·</em>&nbsp; <b>Mobile</b> Design Specification</span><span>iOS · 390px Viewport</span></div>
+<div class="page-nav" role="tablist" aria-label="Design document sections">
+  <button class="ptab active" onclick="switchPage('p1',this)" role="tab" aria-selected="true" aria-controls="p1"><span class="pnum" aria-hidden="true">1</span> Annotated Design</button>
+  <button class="ptab" onclick="switchPage('p2',this)" role="tab" aria-selected="false" aria-controls="p2"><span class="pnum" aria-hidden="true">2</span> Screen Design</button>
+  <button class="ptab" onclick="switchPage('p3',this)" role="tab" aria-selected="false" aria-controls="p3"><span class="pnum" aria-hidden="true">3</span> Device Mockup</button>
+</div>
+<div id="p1" class="psec active" id="mob-main-content" role="tabpanel"><div class="ds-panel">
+  <div class="ds-top">
+    <div class="ayc-logo"><div class="logo-mark"><svg viewBox="0 0 44 42" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="9" x2="8" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="22" y1="9" x2="36" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="8" y1="34" x2="36" y2="34" stroke="rgba(10,29,61,.4)" stroke-width="1.5"/>
+  <circle cx="22" cy="9" r="8" fill="#C8941A"/>
+  <circle cx="8" cy="34" r="7" fill="#1A3562"/>
+  <circle cx="36" cy="34" r="7" fill="#0B8686"/>
+</svg></div><div class="logo-words"><span class="logo-ayc">AYC</span><span class="logo-connect">Connect</span></div></div>
+    <div class="ds-right"><div class="ds-kicker">Mobile Design Specification · iOS</div><div class="ds-title">AYC Connect<br><span style="font-weight:300">Mobile UI System</span></div><div class="ds-by">Sribalaji · UI/UX Designer · Aaytham Consulting (AyC)</div></div>
+  </div>
+  <div class="ds-grid">
+    <div class="ds-block">
+      <div class="ds-lbl">Color System</div>
+      <div class="cp-row"><div class="chip" style="background:#0A1D3D;flex:2"><span class="chip-n" style="color:rgba(255,255,255,.7)">Navy #0A1D3D<br>Primary</span></div><div class="chip" style="background:#C8941A"><span class="chip-n" style="color:rgba(0,0,0,.55)">Gold #C8941A<br>Accent</span></div></div>
+      <div class="cp-row"><div class="chip" style="background:#0B8686"><span class="chip-n" style="color:rgba(255,255,255,.7)">Teal #0B8686<br>AI/Tech</span></div><div class="chip" style="background:#6B38B8"><span class="chip-n" style="color:rgba(255,255,255,.7)">Purple<br>Marketing</span></div></div>
+      <div class="cp-row"><div class="chip" style="background:#F4F1EB;border:1px solid rgba(255,255,255,.12)"><span class="chip-n" style="color:rgba(10,29,61,.55)">Cream<br>Background</span></div><div class="chip" style="background:#FFFFFF;border:1px solid rgba(255,255,255,.12)"><span class="chip-n" style="color:rgba(10,29,61,.4)">White<br>Surface</span></div></div>
+      <div style="margin-top:10px"><div class="ds-lbl" style="margin-bottom:8px">Status System</div>
+      <div class="s-row"><div class="s-dot" style="background:#2563EB"></div><span class="s-nm">In Progress</span><span class="s-badge" style="background:#EFF6FF;color:#2563EB">Active</span></div>
+      <div class="s-row"><div class="s-dot" style="background:#059669"></div><span class="s-nm">Quote Generated</span><span class="s-badge" style="background:#ECFDF5;color:#059669">Done</span></div>
+      <div class="s-row"><div class="s-dot" style="background:#7C3AED"></div><span class="s-nm">Proposal Done</span><span class="s-badge" style="background:#F5F3FF;color:#7C3AED">Review</span></div>
+      <div class="s-row"><div class="s-dot" style="background:#D97706"></div><span class="s-nm">More Info</span><span class="s-badge" style="background:#FFFBEB;color:#D97706">Pending</span></div>
+      <div class="s-row"><div class="s-dot" style="background:#DC2626"></div><span class="s-nm">Turned Down</span><span class="s-badge" style="background:#FEF2F2;color:#DC2626">Closed</span></div>
+      </div>
+    </div>
+    <div class="ds-block">
+      <div class="ds-lbl">Typography</div>
+      <div style="margin-bottom:12px"><div class="t-name">Display — Cormorant Garamond</div><div class="t-disp" style="font-size:26px;font-weight:700">AYC Connect</div><div class="t-disp" style="font-size:16px;font-weight:300;font-style:italic">Premium Consulting</div><div class="t-abc">Aa Bb Cc 0–9 !@#</div></div>
+      <div><div class="t-name">UI — Plus Jakarta Sans</div><div class="t-body" style="font-size:13px;font-weight:700">700 · Bold Headings</div><div class="t-body" style="font-size:12px;font-weight:500">500 · Body Text</div><div class="t-body" style="font-size:10px;font-weight:400">400 · Captions</div><div class="t-abc">Aa Bb 123 !@#</div></div>
+      <div style="margin-top:14px"><div class="ds-lbl" style="margin-bottom:8px">Mobile UX Principles</div><div style="font-size:8.5px;color:rgba(255,255,255,.45);line-height:1.7">• 44px minimum touch targets<br>• Bottom navigation (thumb zone)<br>• 390px safe area base width<br>• Notch-aware status bar<br>• Progressive disclosure<br>• Scroll-anchored sticky headers</div></div>
+    </div>
+    <div class="ds-block">
+      <div class="ds-lbl">Icon System</div>
+      <div class="icon-gs">
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Home</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg><span>Services</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>Request</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg><span>Track</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Messages</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span>Business</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg><span>AI</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><span>HR</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg><span>Marketing</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><span>Alerts</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Calendar</span></div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg><span>Send</span></div>
+      </div>
+      <div style="margin-top:12px"><div class="ds-lbl" style="margin-bottom:8px">Navigation Pattern</div><div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r3);padding:10px;display:flex;justify-content:space-around;align-items:center">
+        <div style="text-align:center"><div style="width:20px;height:2px;background:var(--g500);margin:0 auto 4px;border-radius:2px"></div><div style="font-size:7px;color:rgba(255,255,255,.4)">Home</div></div>
+        <div style="text-align:center"><div style="width:20px;height:20px;border:1.5px solid rgba(255,255,255,.2);border-radius:4px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div style="font-size:7px;color:rgba(255,255,255,.3)">Services</div></div>
+        <div style="text-align:center"><div style="width:30px;height:30px;border-radius:50%;background:var(--g500);margin:-5px auto 4px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div style="font-size:7px;color:rgba(255,255,255,.3)">Request</div></div>
+        <div style="text-align:center"><div style="width:20px;height:20px;border:1.5px solid rgba(255,255,255,.2);border-radius:4px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div style="font-size:7px;color:rgba(255,255,255,.3)">Track</div></div>
+        <div style="text-align:center"><div style="width:20px;height:20px;border:1.5px solid rgba(255,255,255,.2);border-radius:4px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div style="font-size:7px;color:rgba(255,255,255,.3)">Messages</div></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+<div style="background:#EDE9E1;padding:20px 24px 10px"><div style="font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8A9AB0;margin-bottom:16px">● PAGE 1 — DASHBOARD SCREEN (ANNOTATED)</div><div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap"><div style="position:relative;display:inline-block"><div class="phone-frame" style="width:310px">
+  <div class="phone-notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+  <div class="phone-screen">
+    <div class="screen-inner" style="overflow:hidden">
+      <div class="mobile-statusbar"><span class="sb-time">9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div></div>
+      <div class="mob-header">
+        <div class="mob-logo"><div class="mob-logo-mark"><svg viewBox="0 0 44 42" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="9" x2="8" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="22" y1="9" x2="36" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="8" y1="34" x2="36" y2="34" stroke="rgba(10,29,61,.4)" stroke-width="1.5"/>
+  <circle cx="22" cy="9" r="8" fill="#C8941A"/>
+  <circle cx="8" cy="34" r="7" fill="#1A3562"/>
+  <circle cx="36" cy="34" r="7" fill="#0B8686"/>
+</svg></div><div><div class="mob-logo-t">AYC</div><div class="mob-logo-s">Connect</div></div></div>
+        <div class="mob-hd-icons"><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="mob-notif-dot"></div></div></div>
+      </div>
+      <div class="mob-content" style="padding-bottom:80px">
+        <div class="mob-greet">
+          <div class="mob-greet-time">Good Morning · Thursday</div>
+          <div class="mob-greet-name">Good morning,<br>Arjun Singh.</div>
+          <div class="mob-greet-sub" style="margin-top:3px">3 active · 1 pending review</div>
+        </div>
+        <div class="mob-stats">
+          <div class="mob-stat"><div class="ms-ico bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="ms-val">3</div><div class="ms-lbl">Active</div></div>
+          <div class="mob-stat"><div class="ms-ico" style="background:#FFFBEB;color:#D97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="ms-val">1</div><div class="ms-lbl">Pending</div></div>
+          <div class="mob-stat"><div class="ms-ico bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></div><div class="ms-val">5</div><div class="ms-lbl">Completed</div></div>
+          <div class="mob-stat"><div class="ms-ico bg-gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="ms-val">9</div><div class="ms-lbl">Total</div></div>
+        </div>
+        <div class="mob-sh"><div class="mob-sh-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Recent Requests</div><div class="mob-sh-lnk">All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div></div>
+        <div class="mob-req-list">
+          <div class="mob-req-row"><div class="mrr-ic bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="mrr-inf"><div class="mrr-t">Strategic Growth Planning</div><div class="mrr-s">Business Consulting · 2 days ago</div></div><div><span class="badge badge-p">In Progress</span></div></div>
+          <div class="mob-req-row"><div class="mrr-ic bg-pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="mrr-inf"><div class="mrr-t">Brand Identity Refresh</div><div class="mrr-s">Marketing · 5 days ago</div></div><div><span class="badge badge-r">Proposal Done</span></div></div>
+          <div class="mob-req-row"><div class="mrr-ic bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><div class="mrr-inf"><div class="mrr-t">AI Chatbot Implementation</div><div class="mrr-s">AI Solutions · 1 week ago</div></div><div><span class="badge badge-i">More Info</span></div></div>
+        </div>
+      </div>
+      <div class="mob-bottom-nav">
+        <div class="bn-item active"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl">Home</div></div>
+        <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl">Services</div></div>
+        <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:42px;height:42px;margin-top:-8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl">Request</div></div>
+        <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl">Track</div><div class="bn-badge">3</div></div>
+        <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl">Messages</div><div class="bn-badge">2</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ann-circ" style="top:58px;left:135px">1</div><div class="ann-circ" style="top:58px;left:220px">2</div><div class="ann-circ" style="top:112px;left:16px">3</div><div class="ann-circ" style="top:156px;left:16px">4</div><div class="ann-circ" style="top:220px;left:16px">5</div><div class="ann-circ" style="top:310px;left:100px">6</div><div class="ann-circ" style="top:370px;left:100px">7</div><div class="ann-circ" style="top:350px;left:180px">8</div><div class="ann-circ" style="top:220px;left:290px">9</div><div class="ann-circ" style="top:310px;left:290px">10</div><div class="ann-circ" style="top:540px;left:50px">11</div><div class="ann-circ" style="top:540px;left:260px">12</div></div><div style="flex:1;min-width:400px">
+  <div style="font-size:11px;font-weight:700;color:#526070;letter-spacing:.04em;margin-bottom:12px">ANNOTATION NOTES — MOBILE UX PRINCIPLES</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="ann-item"><div class="ann-num">1</div><div class="ann-c"><div class="ann-h">Notch-Aware Status Bar</div><div class="ann-d">Dark navy bar extends into notch area. Time left-aligned, system icons right — mirrors iOS native conventions to feel native.</div></div></div><div class="ann-item"><div class="ann-num">2</div><div class="ann-c"><div class="ann-h">Persistent Brand Header</div><div class="ann-d">AYC logo + notification bell always visible. Sticky header keeps orientation. Search icon reduces layout complexity.</div></div></div><div class="ann-item"><div class="ann-num">3</div><div class="ann-c"><div class="ann-h">Bell Notification Dot</div><div class="ann-d">Gold dot on notification icon follows iOS alert pattern. Non-intrusive — informs without modal interruption.</div></div></div><div class="ann-item"><div class="ann-num">4</div><div class="ann-c"><div class="ann-h">Time-Aware Greeting</div><div class="ann-d">Personalised greeting with first name. Cormorant display font creates editorial warmth. Sub-copy shows action count.</div></div></div><div class="ann-item"><div class="ann-num">5</div><div class="ann-c"><div class="ann-h">2×2 Stats Grid</div><div class="ann-d">4 metrics in 2-column grid — optimal density for mobile. Tappable cards navigate to filtered request list.</div></div></div><div class="ann-item"><div class="ann-num">6</div><div class="ann-c"><div class="ann-h">Compact Request Card</div><div class="ann-d">Horizontal layout: icon + title + truncated metadata + badge. Fits 3 items above the fold on 390px screen.</div></div></div><div class="ann-item"><div class="ann-num">7</div><div class="ann-c"><div class="ann-h">Semantic Status Badge</div><div class="ann-d">Right-aligned badge lets users scan status column vertically without reading full title. Color-blind accessible via prefix dot.</div></div></div><div class="ann-item"><div class="ann-num">8</div><div class="ann-c"><div class="ann-h">Thumb-Zone Content</div><div class="ann-d">All primary content positioned in centre screen (top 60% = thumb reach zone). FAB and bottom nav in easy reach.</div></div></div><div class="ann-item"><div class="ann-num">9</div><div class="ann-c"><div class="ann-h">Section Header Pattern</div><div class="ann-d">Small heading + 'View All' link. Section label grounds content; link reduces visual clutter vs showing all items.</div></div></div><div class="ann-item"><div class="ann-num">10</div><div class="ann-c"><div class="ann-h">Card Touch Target</div><div class="ann-d">Each request row is 48px min height — exceeds Apple's 44px HIG minimum tap target requirement.</div></div></div><div class="ann-item"><div class="ann-num">11</div><div class="ann-c"><div class="ann-h">Bottom Navigation (Tab Bar)</div><div class="ann-d">5-item bottom nav follows iOS tab bar conventions. Center 'Request' FAB elevated with gold fill = primary CTA prominence.</div></div></div><div class="ann-item"><div class="ann-num">12</div><div class="ann-c"><div class="ann-h">Badge Counters on Nav</div><div class="ann-d">Numeric badges on Track and Messages surface pending items without requiring navigation. Reduce cognitive overhead.</div></div></div></div></div></div></div></div><div id="p2" class="psec" role="tabpanel"><div style="background:#EDE9E1;padding:40px 48px"><div style="text-align:center;margin-bottom:28px"><div style="font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8A9AB0;margin-bottom:6px">PAGE 2 — SCREEN DESIGN · ALL SCREENS</div><div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--ink)">Five Core Screens</div><div style="font-size:12px;color:var(--ink4)">Home · Services · New Request · Tracker · Messages</div></div><div id="sd-phones-row" style="display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap"><div class="phone-unit">
+  <div class="phone-label">① Home / Dashboard</div>
+  <div class="phone-frame screen-design-phone" style="width:280px">
+    <div class="phone-notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+    <div class="phone-screen">
+      <div class="screen-inner">
+        <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+        <div class="mob-header">
+          <div class="mob-logo"><div class="mob-logo-mark"><svg viewBox="0 0 44 42" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="9" x2="8" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="22" y1="9" x2="36" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="8" y1="34" x2="36" y2="34" stroke="rgba(10,29,61,.4)" stroke-width="1.5"/>
+  <circle cx="22" cy="9" r="8" fill="#C8941A"/>
+  <circle cx="8" cy="34" r="7" fill="#1A3562"/>
+  <circle cx="36" cy="34" r="7" fill="#0B8686"/>
+</svg></div><div><div class="mob-logo-t">AYC</div><div class="mob-logo-s">Connect</div></div></div>
+          <div class="mob-hd-icons"><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="mob-notif-dot"></div></div></div>
+        </div>
+        <div class="mob-content">
+          <div class="mob-greet"><div class="mob-greet-time">Good Morning · May 29</div><div class="mob-greet-name">Good morning,<br>Arjun Singh.</div></div>
+          <div class="mob-stats" style="grid-template-columns:1fr 1fr">
+            <div class="mob-stat"><div class="ms-ico bg-nb" style="width:24px;height:24px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="ms-val" style="font-size:22px">3</div><div class="ms-lbl">Active</div></div>
+            <div class="mob-stat"><div class="ms-ico" style="width:24px;height:24px;border-radius:6px;background:#FFFBEB;color:#D97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="ms-val" style="font-size:22px">1</div><div class="ms-lbl">Pending</div></div>
+            <div class="mob-stat"><div class="ms-ico bg-tb" style="width:24px;height:24px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></div><div class="ms-val" style="font-size:22px">5</div><div class="ms-lbl">Completed</div></div>
+            <div class="mob-stat"><div class="ms-ico bg-gb" style="width:24px;height:24px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="ms-val" style="font-size:22px">9</div><div class="ms-lbl">Total</div></div>
+          </div>
+          <div class="mob-sh"><div class="mob-sh-t" style="font-size:11px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Recent Requests</div><div class="mob-sh-lnk" style="font-size:10px">All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div></div>
+          <div class="mob-req-list">
+            <div class="mob-req-row" style="padding:9px 11px"><div class="mrr-ic bg-nb" style="width:28px;height:28px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="mrr-inf"><div class="mrr-t" style="font-size:10.5px">Strategic Growth Planning</div><div class="mrr-s" style="font-size:9px">Business · 2d ago</div></div><span class="badge badge-p" style="font-size:8px">In Progress</span></div>
+            <div class="mob-req-row" style="padding:9px 11px"><div class="mrr-ic bg-pb" style="width:28px;height:28px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="mrr-inf"><div class="mrr-t" style="font-size:10.5px">Brand Identity Refresh</div><div class="mrr-s" style="font-size:9px">Marketing · 5d ago</div></div><span class="badge badge-r" style="font-size:8px">Proposal Done</span></div>
+            <div class="mob-req-row" style="padding:9px 11px"><div class="mrr-ic bg-tb" style="width:28px;height:28px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><div class="mrr-inf"><div class="mrr-t" style="font-size:10.5px">AI Chatbot Implementation</div><div class="mrr-s" style="font-size:9px">AI Solutions · 1w ago</div></div><span class="badge badge-i" style="font-size:8px">More Info</span></div>
+            <div class="mob-req-row" style="padding:9px 11px"><div class="mrr-ic bg-gb" style="width:28px;height:28px;border-radius:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="mrr-inf"><div class="mrr-t" style="font-size:10.5px">Leadership Hiring Drive</div><div class="mrr-s" style="font-size:9px">HR Services · 2w ago</div></div><span class="badge badge-q" style="font-size:8px">Quote Gen.</span></div>
+          </div>
+          <div style="margin-top:12px"><div class="mob-sh"><div class="mob-sh-t" style="font-size:11px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Quick Actions</div></div>
+          <div class="mob-qa-card">
+            <div class="mob-qa-row" style="padding:9px 11px"><div class="mqa-ic" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div class="mqa-tx"><div class="mqa-lbl" style="font-size:11px">New Request</div></div><div class="mqa-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div></div>
+            <div class="mob-qa-row" style="padding:9px 11px"><div class="mqa-ic" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="mqa-tx"><div class="mqa-lbl" style="font-size:11px">Message Consultant</div></div><div class="mqa-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div></div>
+            <div class="mob-qa-row" style="padding:9px 11px;border-bottom:none"><div class="mqa-ic" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><div class="mqa-tx"><div class="mqa-lbl" style="font-size:11px">Book a Meeting</div></div><div class="mqa-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div></div>
+          </div></div>
+        </div>
+        <div class="mob-bottom-nav">
+          <div class="bn-item active"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl" style="font-size:8px">Home</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl" style="font-size:8px">Services</div></div>
+          <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:36px;height:36px;margin-top:-6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl" style="font-size:8px">Request</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl" style="font-size:8px">Track</div><div class="bn-badge" style="font-size:7px;width:12px;height:12px">3</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl" style="font-size:8px">Messages</div><div class="bn-badge" style="font-size:7px;width:12px;height:12px">2</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="phone-unit">
+  <div class="phone-label">② Explore Services</div>
+  <div class="phone-frame screen-design-phone" style="width:280px">
+    <div class="phone-notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+    <div class="phone-screen">
+      <div class="screen-inner">
+        <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+        <div class="mob-header"><div class="mob-logo"><div class="mob-logo-mark"><svg viewBox="0 0 44 42" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="9" x2="8" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="22" y1="9" x2="36" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="8" y1="34" x2="36" y2="34" stroke="rgba(10,29,61,.4)" stroke-width="1.5"/>
+  <circle cx="22" cy="9" r="8" fill="#C8941A"/>
+  <circle cx="8" cy="34" r="7" fill="#1A3562"/>
+  <circle cx="36" cy="34" r="7" fill="#0B8686"/>
+</svg></div><div><div class="mob-logo-t">AYC</div><div class="mob-logo-s">Connect</div></div></div><div class="mob-hd-icons"><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div></div>
+        <div class="mob-content" style="padding-bottom:80px">
+          <div style="margin-bottom:14px"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:3px">Our Services</div><div style="font-size:11px;color:var(--ink4)">Select a service to explore or request</div></div>
+          <div class="mob-svc-grid">
+            <div class="mob-svc-card sc-biz"><div class="msc-top"><div class="msc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><button class="msc-act">Request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></button></div><div class="msc-cat">01 · Business</div><div class="msc-t">Business Consulting</div><div class="msc-desc">Drive operational excellence and unlock sustainable growth with expert advisory services.</div><div class="msc-tags"><span class="msc-tag">Strategic Planning</span><span class="msc-tag">Financial Advisory</span><span class="msc-tag">Change Management</span></div></div>
+            <div class="mob-svc-card sc-ai"><div class="msc-top"><div class="msc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><button class="msc-act">Request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></button></div><div class="msc-cat">02 · Technology</div><div class="msc-t">AI Solutions</div><div class="msc-desc">Transform operations with intelligent automation and custom AI tools for competitive edge.</div><div class="msc-tags"><span class="msc-tag">AI Chatbots</span><span class="msc-tag">Process Automation</span><span class="msc-tag">Predictive Analytics</span></div></div>
+            <div class="mob-svc-card sc-hr"><div class="msc-top"><div class="msc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><button class="msc-act">Request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></button></div><div class="msc-cat">03 · People</div><div class="msc-t">HR Services</div><div class="msc-desc">Build and empower your workforce with end-to-end human capital solutions.</div><div class="msc-tags"><span class="msc-tag">Talent Acquisition</span><span class="msc-tag">L&amp;D Programs</span><span class="msc-tag">Culture Building</span></div></div>
+            <div class="mob-svc-card sc-mkt"><div class="msc-top"><div class="msc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><button class="msc-act">Request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></button></div><div class="msc-cat">04 · Growth</div><div class="msc-t">Marketing &amp; Branding</div><div class="msc-desc">Amplify brand presence and drive customer growth with integrated marketing strategies.</div><div class="msc-tags"><span class="msc-tag">Brand Identity</span><span class="msc-tag">Digital Marketing</span><span class="msc-tag">GTM Strategy</span></div></div>
+          </div>
+        </div>
+        <div class="mob-bottom-nav">
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl" style="font-size:8px">Home</div></div>
+          <div class="bn-item active"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl" style="font-size:8px">Services</div></div>
+          <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:36px;height:36px;margin-top:-6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl" style="font-size:8px">Request</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl" style="font-size:8px">Track</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl" style="font-size:8px">Messages</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="phone-unit">
+  <div class="phone-label">③ New Request Form</div>
+  <div class="phone-frame screen-design-phone" style="width:280px">
+    <div class="phone-notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+    <div class="phone-screen">
+      <div class="screen-inner">
+        <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+        <div style="background:var(--n900);padding:12px 14px 10px;display:flex;align-items:center;gap:10px"><div style="color:white;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg> Back</div><div style="flex:1;text-align:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:white">New Request</div><div style="width:40px"></div></div>
+        <div class="mob-req-form">
+          <div class="form-prog-mob">
+            <div class="fp-step"><div class="fp-circ active" style="width:24px;height:24px;font-size:10px">1</div><div class="fp-line"></div></div>
+            <div class="fp-step"><div class="fp-circ" style="width:24px;height:24px;font-size:10px">2</div><div class="fp-line"></div></div>
+            <div class="fp-step"><div class="fp-circ" style="width:24px;height:24px;font-size:10px">3</div></div>
+          </div>
+          <div class="mob-form-card">
+            <div class="mfc-t">Select Service</div>
+            <div class="mfc-s">Choose the service you need</div>
+            <div class="mob-svc-opts">
+              <div class="mob-svc-opt sel"><div class="so-ic bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="so-tx"><div class="so-n">Business Consulting</div><div class="so-s">5 sub-services</div></div><div class="so-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></div></div>
+              <div class="mob-svc-opt"><div class="so-ic bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><div class="so-tx"><div class="so-n">AI Solutions</div><div class="so-s">5 sub-services</div></div><div class="so-r"></div></div>
+              <div class="mob-svc-opt"><div class="so-ic bg-gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="so-tx"><div class="so-n">HR Services</div><div class="so-s">5 sub-services</div></div><div class="so-r"></div></div>
+              <div class="mob-svc-opt"><div class="so-ic bg-pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="so-tx"><div class="so-n">Marketing &amp; Branding</div><div class="so-s">5 sub-services</div></div><div class="so-r"></div></div>
+            </div>
+            <div class="mob-fi-grp"><label class="mob-fi-lbl">Specific Area</label><select class="mob-fi"><option>Select sub-service...</option><option>Strategic Planning</option><option>Financial Advisory</option><option>Operational Efficiency</option></select></div>
+            <button class="mob-btn-next">Next: Company Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="phone-unit">
+  <div class="phone-label">④ Request Tracker</div>
+  <div class="phone-frame screen-design-phone" style="width:280px">
+    <div class="phone-notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+    <div class="phone-screen">
+      <div class="screen-inner">
+        <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+        <div style="background:var(--n900);padding:12px 14px 14px"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:white;margin-bottom:2px">My Requests</div><div style="font-size:10px;color:rgba(255,255,255,.45)">5 total · 1 active · 2 pending</div></div>
+        <div style="padding:12px 12px 0">
+          <div class="mob-fil-row">
+            <div class="mob-fil active">All <span class="mob-fil-cnt">5</span></div>
+            <div class="mob-fil">Active <span class="mob-fil-cnt">1</span></div>
+            <div class="mob-fil">Pending <span class="mob-fil-cnt">2</span></div>
+            <div class="mob-fil">Done <span class="mob-fil-cnt">2</span></div>
+          </div>
+        </div>
+        <div style="padding:6px 12px 80px">
+          <div class="mob-trk-card expanded">
+            <div class="mtc-top"><div class="mtc-ic bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-001</div><div class="mtc-t">Strategic Growth Planning</div><div class="mtc-m">Business · May 27</div></div><span class="badge badge-p" style="font-size:8px;flex-shrink:0">In Progress</span></div>
+            <div class="mtc-tl">
+              <div class="tl-lbl">Timeline</div>
+              <div class="tl-track">
+                <div class="tl-step"><div class="tl-dot done"></div><div class="tl-lbl2">Requested</div></div>
+                <div class="tl-con done"></div>
+                <div class="tl-step"><div class="tl-dot done"></div><div class="tl-lbl2">Reviewed</div></div>
+                <div class="tl-con done"></div>
+                <div class="tl-step"><div class="tl-dot cur"></div><div class="tl-lbl2 act">In Progress</div></div>
+                <div class="tl-con"></div>
+                <div class="tl-step"><div class="tl-dot"></div><div class="tl-lbl2">Proposal</div></div>
+                <div class="tl-con"></div>
+                <div class="tl-step"><div class="tl-dot"></div><div class="tl-lbl2">Quote</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-002</div><div class="mtc-t">Brand Identity Refresh</div><div class="mtc-m">Marketing · May 24</div></div><span class="badge badge-r" style="font-size:8px;flex-shrink:0">Proposal Done</span></div></div>
+          <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-003</div><div class="mtc-t">AI Chatbot Implementation</div><div class="mtc-m">AI Solutions · May 22</div></div><span class="badge badge-i" style="font-size:8px;flex-shrink:0">More Info</span></div></div>
+          <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-004</div><div class="mtc-t">Leadership Talent Drive</div><div class="mtc-m">HR Services · May 15</div></div><span class="badge badge-q" style="font-size:8px;flex-shrink:0">Quote Gen.</span></div></div>
+        </div>
+        <div class="mob-bottom-nav">
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl" style="font-size:8px">Home</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl" style="font-size:8px">Services</div></div>
+          <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:36px;height:36px;margin-top:-6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl" style="font-size:8px">Request</div></div>
+          <div class="bn-item active"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl" style="font-size:8px">Track</div><div class="bn-badge" style="font-size:7px;width:12px;height:12px">3</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl" style="font-size:8px">Messages</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="phone-unit">
+  <div class="phone-label">⑤ Messages</div>
+  <div class="phone-frame screen-design-phone" style="width:280px">
+    <div class="phone-notch"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+    <div class="phone-screen">
+      <div class="screen-inner">
+        <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+        <div style="background:var(--n900);padding:12px 14px 10px;display:flex;align-items:center;justify-content:space-between"><div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:white">Messages</div><div style="width:28px;height:28px;background:rgba(255,255,255,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;color:white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div style="padding:10px 12px;background:var(--white);border-bottom:1px solid var(--line2)"><div class="mll-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Search conversations...</div></div>
+        <div class="mob-thread-list">
+          <div class="mob-thread active"><div class="mt-av" style="background:linear-gradient(135deg,#0A1D3D,#1A3562);color:white;width:36px;height:36px;font-size:12px">RK</div><div class="mt-inf"><div class="mt-n" style="font-size:11.5px"><span>Ravi Kumar</span><span class="mt-time">2h ago</span></div><div class="mt-p" style="font-size:10px">Thank you for the detailed brief about...</div></div><div class="mt-u" style="font-size:8px;width:15px;height:15px">2</div></div>
+          <div class="mob-thread"><div class="mt-av" style="background:linear-gradient(135deg,#4F2A8E,#6B38B8);color:white;width:36px;height:36px;font-size:12px">PN</div><div class="mt-inf"><div class="mt-n" style="font-size:11.5px"><span>Priya Nair</span><span class="mt-time">1d</span></div><div class="mt-p" style="font-size:10px">We've reviewed your brand brief and...</div></div></div>
+          <div class="mob-thread"><div class="mt-av" style="background:linear-gradient(135deg,#076363,#0B8686);color:white;width:36px;height:36px;font-size:12px">AS</div><div class="mt-inf"><div class="mt-n" style="font-size:11.5px"><span>Akash Singh</span><span class="mt-time">3d</span></div><div class="mt-p" style="font-size:10px">Could you clarify the AI scope...</div></div></div>
+          <div class="mob-thread"><div class="mt-av" style="background:linear-gradient(135deg,#7A4A00,#C08015);color:white;width:36px;height:36px;font-size:12px">MR</div><div class="mt-inf"><div class="mt-n" style="font-size:11.5px"><span>Meera Raj</span><span class="mt-time">1w</span></div><div class="mt-p" style="font-size:10px">Your HR request has been received...</div></div></div>
+        </div>
+        <div style="padding:10px 12px;background:var(--cream);border-top:1px solid var(--line2)">
+          <div style="background:var(--white);border:1px solid var(--line2);border-radius:var(--r3);overflow:hidden">
+            <div class="mob-chat-header" style="background:rgba(10,29,61,.03)"><div class="mob-chat-av" style="background:linear-gradient(135deg,#0A1D3D,#1A3562);color:white;width:30px;height:30px;font-size:10px">RK</div><div class="mob-chat-meta"><div class="mob-chat-cn" style="font-size:11px">Ravi Kumar</div><div class="mob-chat-on" style="font-size:9px"><div class="on-dot"></div> Online</div></div><button class="chat-btn prim" style="font-size:9px;padding:5px 9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Meet</button></div>
+            <div class="mob-msgs">
+              <div class="date-div" style="font-size:8px">Today</div>
+              <div class="mbubble recv"><div class="bbl" style="font-size:10.5px">Hello Arjun! I've reviewed your Strategic Growth request. Well articulated!</div><span class="bbl-tm" style="font-size:8px">10:14 AM</span></div>
+              <div class="mbubble sent"><div class="bbl" style="font-size:10.5px">Hi Ravi! We target 40% YoY growth in South Asia and entering UAE by Q3.</div><span class="bbl-tm" style="font-size:8px">10:22 AM</span></div>
+              <div class="mbubble recv"><div class="bbl" style="font-size:10.5px">Great! I'll send a proposal framework by Friday. Can we schedule Wednesday 10 AM?</div><span class="bbl-tm" style="font-size:8px">10:35 AM</span></div>
+            </div>
+            <div class="mob-compose" style="padding:8px 10px"><div class="mob-atch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></div><textarea class="mob-compose-box" placeholder="Type a message..." style="font-size:11px;min-height:34px;border-radius:8px"></textarea><button class="mob-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg></button></div>
+          </div>
+        </div>
+        <div class="mob-bottom-nav">
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl" style="font-size:8px">Home</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl" style="font-size:8px">Services</div></div>
+          <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:36px;height:36px;margin-top:-6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl" style="font-size:8px">Request</div></div>
+          <div class="bn-item"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl" style="font-size:8px">Track</div></div>
+          <div class="bn-item active"><div class="bn-ico" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl" style="font-size:8px">Messages</div><div class="bn-badge" style="font-size:7px;width:12px;height:12px">2</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></div></div><div id="p3" class="psec" role="tabpanel"><div class="mock-pg">
+  <div class="mock-hd">
+    <div class="mock-lbl">Page 3 · Device Mockup</div>
+    <div class="mock-t">AYC Connect — Mobile Platform</div>
+    <div class="mock-s">Three key screens shown in iOS device frames at production scale</div>
+  </div>
+  <div class="mock-phones">
+    <div class="mock-phone-wrap">
+      <div class="mock-phone-lbl">Home Dashboard</div>
+      <div class="phone-frame" style="width:340px;box-shadow:0 0 0 2px #2A2A2E,0 40px 100px rgba(10,29,61,.32),inset 0 0 0 2px #0A0A0C">
+        <div class="phone-notch" style="width:110px;height:32px"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="height:680px">
+          <div class="screen-inner">
+            <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+            <div class="mob-header"><div class="mob-logo"><div class="mob-logo-mark"><svg viewBox="0 0 44 42" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="9" x2="8" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="22" y1="9" x2="36" y2="34" stroke="rgba(200,148,26,.45)" stroke-width="1.5"/>
+  <line x1="8" y1="34" x2="36" y2="34" stroke="rgba(10,29,61,.4)" stroke-width="1.5"/>
+  <circle cx="22" cy="9" r="8" fill="#C8941A"/>
+  <circle cx="8" cy="34" r="7" fill="#1A3562"/>
+  <circle cx="36" cy="34" r="7" fill="#0B8686"/>
+</svg></div><div><div class="mob-logo-t">AYC</div><div class="mob-logo-s">Connect</div></div></div><div class="mob-hd-icons"><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="mob-icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><div class="mob-notif-dot"></div></div></div></div>
+            <div class="mob-content">
+              <div class="mob-greet"><div class="mob-greet-time">Good Morning · Thursday, May 29</div><div class="mob-greet-name">Good morning,<br>Arjun Singh.</div><div class="mob-greet-sub" style="margin-top:3px">3 active requests · 1 pending review</div></div>
+              <div class="mob-stats"><div class="mob-stat"><div class="ms-ico bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="ms-val">3</div><div class="ms-lbl">Active</div></div><div class="mob-stat"><div class="ms-ico" style="background:#FFFBEB;color:#D97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="ms-val">1</div><div class="ms-lbl">Pending</div></div><div class="mob-stat"><div class="ms-ico bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></div><div class="ms-val">5</div><div class="ms-lbl">Completed</div></div><div class="mob-stat"><div class="ms-ico bg-gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="ms-val">9</div><div class="ms-lbl">Total</div></div></div>
+              <div class="mob-sh"><div class="mob-sh-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Recent Requests</div><div class="mob-sh-lnk">View All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div></div>
+              <div class="mob-req-list">
+                <div class="mob-req-row"><div class="mrr-ic bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="mrr-inf"><div class="mrr-t">Strategic Growth Planning</div><div class="mrr-s">Business Consulting · 2 days ago</div></div><span class="badge badge-p">In Progress</span></div>
+                <div class="mob-req-row"><div class="mrr-ic bg-pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="mrr-inf"><div class="mrr-t">Brand Identity Refresh</div><div class="mrr-s">Marketing & Branding · 5 days ago</div></div><span class="badge badge-r">Proposal Done</span></div>
+                <div class="mob-req-row"><div class="mrr-ic bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><div class="mrr-inf"><div class="mrr-t">AI Chatbot Implementation</div><div class="mrr-s">AI Solutions · 1 week ago</div></div><span class="badge badge-i">More Info</span></div>
+                <div class="mob-req-row"><div class="mrr-ic bg-gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="mrr-inf"><div class="mrr-t">Leadership Hiring Drive</div><div class="mrr-s">HR Services · 2 weeks ago</div></div><span class="badge badge-q">Quote Generated</span></div>
+              </div>
+              <div style="margin-top:14px"><div class="mob-sh"><div class="mob-sh-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Quick Actions</div></div>
+              <div class="mob-qa-card">
+                <div class="mob-qa-row"><div class="mqa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div class="mqa-tx"><div class="mqa-lbl">New Project Request</div><div class="mqa-sub">Start a new request</div></div><div class="mqa-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div></div>
+                <div class="mob-qa-row"><div class="mqa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="mqa-tx"><div class="mqa-lbl">Message Consultant</div><div class="mqa-sub">Chat with your team</div></div><div class="mqa-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div></div>
+                <div class="mob-qa-row"><div class="mqa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><div class="mqa-tx"><div class="mqa-lbl">Book a Meeting</div><div class="mqa-sub">Schedule with AYC</div></div><div class="mqa-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div></div>
+              </div></div>
+            </div>
+            <div class="mob-bottom-nav">
+              <div class="bn-item active"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl">Home</div></div>
+              <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl">Services</div></div>
+              <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:42px;height:42px;margin-top:-8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl">Request</div></div>
+              <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl">Track</div><div class="bn-badge">3</div></div>
+              <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl">Messages</div><div class="bn-badge">2</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-phone-wrap" style="margin-top:40px">
+      <div class="mock-phone-lbl">Request Tracker</div>
+      <div class="phone-frame" style="width:340px;box-shadow:0 0 0 2px #2A2A2E,0 40px 100px rgba(10,29,61,.32),inset 0 0 0 2px #0A0A0C">
+        <div class="phone-notch" style="width:110px;height:32px"><div class="notch-cam"></div><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="height:680px">
+          <div class="screen-inner">
+            <div class="mobile-statusbar"><span class="sb-time">9:41</span></div>
+            <div style="background:var(--n900);padding:14px 16px 16px"><div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:white;margin-bottom:2px">My Requests</div><div style="font-size:11px;color:rgba(255,255,255,.45)">5 total · tracking all projects</div></div>
+            <div style="padding:12px 14px 0"><div class="mob-fil-row"><div class="mob-fil active">All <span class="mob-fil-cnt">5</span></div><div class="mob-fil">Active <span class="mob-fil-cnt">1</span></div><div class="mob-fil">Pending <span class="mob-fil-cnt">2</span></div><div class="mob-fil">Done <span class="mob-fil-cnt">2</span></div></div></div>
+            <div style="padding:8px 14px 80px">
+              <div class="mob-trk-card expanded">
+                <div class="mtc-top"><div class="mtc-ic bg-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-001</div><div class="mtc-t">Strategic Growth Planning Initiative</div><div class="mtc-m">Business Consulting · Submitted May 27</div></div><span class="badge badge-p" style="flex-shrink:0">In Progress</span></div>
+                <div class="mtc-tl">
+                  <div class="tl-lbl">Progress Timeline</div>
+                  <div class="tl-track">
+                    <div class="tl-step"><div class="tl-dot done"></div><div class="tl-lbl2">Requested</div></div>
+                    <div class="tl-con done"></div>
+                    <div class="tl-step"><div class="tl-dot done"></div><div class="tl-lbl2">Reviewed</div></div>
+                    <div class="tl-con done"></div>
+                    <div class="tl-step"><div class="tl-dot cur"></div><div class="tl-lbl2 act">In Progress</div></div>
+                    <div class="tl-con"></div>
+                    <div class="tl-step"><div class="tl-dot"></div><div class="tl-lbl2">Proposal</div></div>
+                    <div class="tl-con"></div>
+                    <div class="tl-step"><div class="tl-dot"></div><div class="tl-lbl2">Quote</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-002</div><div class="mtc-t">Brand Identity & Visual Refresh</div><div class="mtc-m">Marketing & Branding · May 24</div></div><span class="badge badge-r" style="flex-shrink:0">Proposal Done</span></div></div>
+              <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="2" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="8.1" x2="10" y2="11"/><line x1="17.6" y1="8.1" x2="14" y2="11"/><line x1="6.4" y1="15.9" x2="10" y2="13"/><line x1="17.6" y1="15.9" x2="14" y2="13"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-003</div><div class="mtc-t">AI Chatbot Implementation</div><div class="mtc-m">AI Solutions · May 22</div></div><span class="badge badge-i" style="flex-shrink:0">More Info Needed</span></div></div>
+              <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-004</div><div class="mtc-t">Leadership Talent Acquisition</div><div class="mtc-m">HR Services · May 15</div></div><span class="badge badge-q" style="flex-shrink:0">Quote Generated</span></div></div>
+              <div class="mob-trk-card"><div class="mtc-top"><div class="mtc-ic bg-pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 1,18"/><polyline points="16,7 22,7 22,13"/></svg></div><div class="mtc-inf"><div class="mtc-id">REQ-2025-005</div><div class="mtc-t">Digital Marketing Strategy Q2</div><div class="mtc-m">Marketing & Branding · April 30</div></div><span class="badge badge-d" style="flex-shrink:0">Turned Down</span></div></div>
+            </div>
+            <div class="mob-bottom-nav">
+              <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="bn-lbl">Home</div></div>
+              <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,8.5 12,15 2,8.5"/><polyline points="2,15.5 12,22 22,15.5"/><polyline points="2,12 12,18.5 22,12"/></svg></div><div class="bn-lbl">Services</div></div>
+              <div class="bn-item"><div class="bn-ico" style="background:var(--g500);border-radius:50%;width:42px;height:42px;margin-top:-8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="bn-lbl">Request</div></div>
+              <div class="bn-item active"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="bn-lbl">Track</div><div class="bn-badge">3</div></div>
+              <div class="bn-item"><div class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="bn-lbl">Messages</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:900px;margin:32px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="background:white;border-radius:14px;padding:16px;display:flex;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#C0CDD9;line-height:1;flex-shrink:0;width:28px">01</div><div><div style="font-size:12px;font-weight:700;color:#0F1C2D;margin-bottom:2px">Bottom Navigation (Thumb Zone)</div><div style="font-size:10.5px;color:#8A9AB0;line-height:1.5">5-tab bar follows iOS HIG. Centre Request tab elevated with gold FAB — highest priority CTA in natural thumb reach zone.</div></div></div>
+    <div style="background:white;border-radius:14px;padding:16px;display:flex;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#C0CDD9;line-height:1;flex-shrink:0;width:28px">02</div><div><div style="font-size:12px;font-weight:700;color:#0F1C2D;margin-bottom:2px">Status Timeline Visualization</div><div style="font-size:10.5px;color:#8A9AB0;line-height:1.5">5-step timeline in tracker cards gives instant progress context. Gold pulsing dot = current state. Collapsed by default — expand on tap.</div></div></div>
+    <div style="background:white;border-radius:14px;padding:16px;display:flex;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#C0CDD9;line-height:1;flex-shrink:0;width:28px">03</div><div><div style="font-size:12px;font-weight:700;color:#0F1C2D;margin-bottom:2px">Inline Chat + Meeting Booking</div><div style="font-size:10.5px;color:#8A9AB0;line-height:1.5">Direct message + Book Meeting co-located in chat header. Reduces friction from 5-step meeting flow to a single tap from context.</div></div></div>
+  </div>
+</div></div><script>
+function switchPage(id,btn){
+  document.querySelectorAll('.psec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+}
+document.querySelectorAll('.mob-svc-opt').forEach(opt=>{
+  opt.addEventListener('click',function(){
+    this.closest('.mob-svc-opts').querySelectorAll('.mob-svc-opt').forEach(o=>o.classList.remove('sel'));
+    this.classList.add('sel');
+  });
+});
+document.querySelectorAll('.mob-trk-card').forEach(card=>{
+  card.addEventListener('click',function(){this.classList.toggle('expanded')});
+});
+document.querySelectorAll('.mob-fil').forEach(pill=>{
+  pill.addEventListener('click',function(){
+    this.closest('.mob-fil-row').querySelectorAll('.mob-fil').forEach(p=>p.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.mob-thread').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.mob-thread-list').querySelectorAll('.mob-thread').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body></html>
